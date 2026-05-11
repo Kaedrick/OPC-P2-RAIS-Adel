@@ -1,0 +1,9 @@
+input {
+  min-width: 260px;
+  padding: 4px;
+}
+
+button {
+  margin-right: 8px;
+  cursor: pointer;
+}

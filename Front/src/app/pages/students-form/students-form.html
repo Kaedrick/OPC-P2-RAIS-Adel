@@ -1,0 +1,73 @@
+u<h1>{{ isEditMode ? 'Modifier un étudiant' : 'Ajouter un étudiant' }}</h1>
+
+<p>
+  <a routerLink="/students">Retour à la liste</a>
+</p>
+
+<p *ngIf="loading">Chargement...</p>
+
+<p *ngIf="errorMessage" style="color: red;">
+  {{ errorMessage }}
+</p>
+
+<p *ngIf="successMessage" style="color: green;">
+  {{ successMessage }}
+</p>
+
+<form [formGroup]="studentForm" (ngSubmit)="onSubmit()">
+  <div>
+    <label for="firstname">Prénom</label>
+    <br />
+    <input id="firstname" type="text" formControlName="firstname" />
+
+    <p *ngIf="submitted && form['firstname'].errors" style="color: red;">
+      Le prénom est obligatoire.
+    </p>
+  </div>
+
+  <br />
+
+  <div>
+    <label for="lastname">Nom</label>
+    <br />
+    <input id="lastname" type="text" formControlName="lastname" />
+
+    <p *ngIf="submitted && form['lastname'].errors" style="color: red;">
+      Le nom est obligatoire.
+    </p>
+  </div>
+
+  <br />
+
+  <div>
+    <label for="email">Email</label>
+    <br />
+    <input id="email" type="email" formControlName="email" />
+
+    <p *ngIf="submitted && form['email'].errors?.['required']" style="color: red;">
+      L’email est obligatoire.
+    </p>
+
+    <p *ngIf="submitted && form['email'].errors?.['email']" style="color: red;">
+      Le format de l’email est invalide.
+    </p>
+  </div>
+
+  <br />
+
+  <div>
+    <label for="phone">Téléphone</label>
+    <br />
+    <input id="phone" type="text" formControlName="phone" />
+  </div>
+
+  <br />
+
+  <button type="submit" [disabled]="loading">
+    {{ loading ? 'Enregistrement...' : 'Enregistrer' }}
+  </button>
+
+  <button type="button" (click)="onReset()" [disabled]="loading">
+    Réinitialiser
+  </button>
+</form>

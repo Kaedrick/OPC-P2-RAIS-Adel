@@ -1,0 +1,23 @@
+<h1>Détail étudiant</h1>
+
+<p>
+  <a routerLink="/students">Retour à la liste</a>
+</p>
+
+<p *ngIf="loading">Chargement...</p>
+
+<p *ngIf="errorMessage" style="color: red;">
+  {{ errorMessage }}
+</p>
+
+<div *ngIf="student">
+  <p><strong>ID :</strong> {{ student.id }}</p>
+  <p><strong>Prénom :</strong> {{ student.firstname }}</p>
+  <p><strong>Nom :</strong> {{ student.lastname }}</p>
+  <p><strong>Email :</strong> {{ student.email }}</p>
+  <p><strong>Téléphone :</strong> {{ student.phone }}</p>
+
+  <p>
+    <a [routerLink]="['/students', student.id, 'edit']">Modifier</a>
+  </p>
+</div>
